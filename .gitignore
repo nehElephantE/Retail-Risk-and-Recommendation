@@ -1,0 +1,63 @@
+# Create .gitignore file
+@'
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+venv/
+env/
+.venv/
+
+# Environment variables (CRITICAL - prevents secret leaks)
+.env
+.env.local
+.env.*.local
+
+# Azure secrets and config
+*_key*
+*_token*
+*_password*
+*_secret*
+*.key
+*.pem
+*.p12
+
+# Local data files
+bronze/
+data/
+logs/
+*.csv
+*.json
+!requirements*.txt
+
+# Azure deployment files
+azure_api_url.txt
+azure_urls.txt
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Docker
+.docker/
+
+# Databricks notebooks (optional)
+notebooks/*.ipynb
+
+# Test outputs
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS files
+Desktop.ini
+$RECYCLE.BIN/
+'@ | Out-File -FilePath ".gitignore" -Encoding UTF8
+
+Write-Host "✅ .gitignore created" -ForegroundColor Green
